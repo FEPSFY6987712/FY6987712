@@ -1,254 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <!-- ============================================================ -->
-  <!-- PAGE SETTINGS                                                -->
-  <!-- ============================================================ -->
-  <meta charset="UTF-8">
   <title>Economic and Performance Viability of Single Stage to Orbit Spacecraft</title>
-  <!-- Makes the page scale properly on phones and tablets -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Google Charts library (used for the interactive rocket equation chart, worksheet H3) -->
-  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-
-  <!-- ============================================================ -->
-  <!-- INTERNAL CSS: all of the styling for the page lives here     -->
-  <!-- ============================================================ -->
-  <style>
-    /* ---------- Colour scheme (change these to restyle the whole page) ---------- */
-    :root {
-      --main-colour: #1a5f7a;      /* headings, links, buttons */
-      --light-colour: #e8f1f5;     /* light background panels */
-      --text-colour: #222222;      /* normal text */
-      --grey-text: #555555;        /* captions */
-    }
-
-    /* ---------- Whole page ---------- */
-    html {
-      scroll-behavior: smooth;     /* table of contents links glide to each section */
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      color: var(--text-colour);
-      background-color: #FFFFFF;
-      margin-left: 50px;
-      margin-right: 50px;
-      line-height: 1.6;            /* extra space between lines makes text easier to read */
-      font-size: 17px;
-    }
-
-    /* Keeps the article in a comfortable reading width in the middle of the screen */
-    .page {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    /* ---------- University banner at the top ---------- */
-    .banner {
-      background-color: #FFFFFF;
-      border-bottom: 4px solid var(--main-colour);
-      padding: 15px 20px;
-      margin-bottom: 20px;
-    }
-
-    /* ---------- Headings ---------- */
-    h1, h2 {
-      color: #1a5f7a;
-    }
-
-    h2 {
-      border-left: 6px solid var(--main-colour);
-      padding-left: 12px;
-      scroll-margin-top: 20px;     /* stops headings sitting right against the top when jumped to */
-    }
-
-    /* ---------- Links ---------- */
-    a {
-      color: var(--main-colour);
-    }
-
-    a:hover {
-      color: #0d3546;
-      background-color: var(--light-colour);
-    }
-
-    /* ---------- Figures, captions and equations ---------- */
-    p.picture {
-      text-align: center;
-    }
-
-    p.picture img {
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-      cursor: zoom-in;             /* shows the reader the picture can be clicked */
-      transition: transform 0.2s;
-    }
-
-    p.picture img:hover {
-      transform: scale(1.03);
-    }
-
-    p.caption {
-      text-align: center;
-      font-size: 14px;
-      color: #555555;
-    }
-
-    p.equation {
-      text-align: center;
-      font-size: 24px;
-    }
-
-    /* ---------- Tables (used for the table of contents) ---------- */
-    table {
-      font-family: arial, sans-serif;
-      border-collapse: collapse;
-      width: 50%;
-    }
-
-    td, th {
-      border: 1px solid #dddddd;
-      text-align: left;
-      padding: 8px;
-    }
-
-    th {
-      background-color: var(--main-colour);
-      color: #FFFFFF;
-    }
-
-    th h3 {
-      margin: 0;
-    }
-
-    tr:nth-child(even) {
-      background-color: #dddddd;
-    }
-
-    td a {
-      text-decoration: none;
-      display: block;
-    }
-
-    /* ---------- Interactive chart ---------- */
-    .chart-box {
-      background-color: var(--light-colour);
-      border-radius: 8px;
-      padding: 15px;
-      margin: 20px 0;
-    }
-
-    #rocket_chart {
-      width: 100%;
-      height: 400px;
-    }
-
-    .chart-box input[type="range"] {
-      width: 60%;
-      vertical-align: middle;
-    }
-
-    /* ---------- Reference list ---------- */
-    .reference {
-      padding: 6px 10px;
-      border-radius: 4px;
-    }
-
-    /* Highlights a reference when the reader clicks an in-text citation */
-    .reference:target {
-      background-color: #fff3b0;
-    }
-
-    /* ---------- Buttons ---------- */
-    button {
-      background-color: var(--main-colour);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    button:hover {
-      background-color: #0d3546;
-    }
-
-    /* "Back to top" arrow in the bottom right corner */
-    #toTop {
-      position: fixed;
-      bottom: 25px;
-      right: 25px;
-      width: 45px;
-      height: 45px;
-      font-size: 22px;
-      border-radius: 50%;
-      display: none;               /* hidden until the reader scrolls down */
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-    }
-
-    /* ---------- Pop-up for enlarged pictures ---------- */
-    #lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background-color: rgba(0, 0, 0, 0.85);
-      justify-content: center;
-      align-items: center;
-      cursor: zoom-out;
-      z-index: 10;
-    }
-
-    #lightbox img {
-      max-width: 90%;
-      max-height: 90%;
-      border-radius: 6px;
-    }
-
-    /* ---------- Word count at the bottom ---------- */
-    #totalWordCount {
-      text-align: center;
-      font-weight: bold;
-    }
-
-    /* ---------- Smaller screens (phones) ---------- */
-    @media (max-width: 700px) {
-      body {
-        margin-left: 15px;
-        margin-right: 15px;
-      }
-      table {
-        width: 100%;
-      }
-      p.picture img {
-        max-width: 100%;
-        height: auto;
-      }
-    }
-  </style>
 </head>
 
 <body>
-<div class="page">
 
-  <!-- ============================================================ -->
-  <!-- BANNER: University of Surrey logo                            -->
-  <!-- ============================================================ -->
-  <div class="banner">
-    <img src="Surrey%20logo.png" alt="University of Surrey logo" width="200">
-  </div>
+  <img src="Surrey%20logo.png" alt="University of Surrey logo" width="200">
 
-  <!-- ============================================================ -->
-  <!-- TITLE                                                        -->
-  <!-- ============================================================ -->
   <h1>Economic and Performance Viability of Single Stage to Orbit Spacecraft</h1>
 
   <hr>
 
-  <!-- ============================================================ -->
-  <!-- TABLE OF CONTENTS: each link jumps to the matching id below  -->
-  <!-- ============================================================ -->
   <table>
     <tr>
       <th><h3>Table of contents</h3></th>
@@ -278,9 +42,6 @@
 
   <hr>
 
-  <!-- ============================================================ -->
-  <!-- ABSTRACT (not included in the word count)                    -->
-  <!-- ============================================================ -->
   <h2 id="Abstract">Abstract</h2>
   <p>
     In this conference project, I will talk about whether single stage to orbit rockets, or SSTOs, are viable
@@ -294,10 +55,6 @@
 
   <hr>
 
-  <!-- ============================================================ -->
-  <!-- SECTION 1: INTRODUCTION                                      -->
-  <!-- Text inside "..._InText" divs is counted by the word count   -->
-  <!-- ============================================================ -->
   <h2 id="Introduction">1. Introduction: What is an SSTO?</h2>
 
   <div id="Introduction_InText">
@@ -305,42 +62,36 @@
       An SSTO (pictured in Figure 1) is a rocket that can reach orbit without discarding any hardware, so in
       principle the whole craft can be flown repeatedly, achieving aircraft-like reusability. Conventional rockets
       dispose of unused dry mass, like empty fuel tanks and spent solid rocket motors. Salvi, Paravan and Galfetti
-      (<a href="#ref-Salvi2022">2022</a>) discuss how expendable launchers are
+      (<a href="#Salvi2022">2022</a>) discuss how expendable launchers are
       costly and damaging for the environment, making SSTOs a good alternative.
     </p>
   </div>
 
-  <!-- Figure 1 (click to enlarge) -->
-  <p class="picture">
+  <p>
     <img src="images.jpeg" alt="Concept image of a cone-shaped single stage to orbit spacecraft proposed by NASA" width="300">
   </p>
-  <p class="caption">Figure 1: A cone-shaped SSTO concept proposed by NASA.</p>
+  <p>Figure 1: A cone-shaped SSTO concept proposed by NASA.</p>
 
   <hr>
 
-  <!-- ============================================================ -->
-  <!-- SECTION 2: THE MATHS                                         -->
-  <!-- ============================================================ -->
   <h2 id="Maths">2. The Maths: Why is orbit so hard?</h2>
 
-  <!-- Figure 2 (click to enlarge) -->
-  <p class="picture">
+  <p>
     <img src="Circular%20motion.png" alt="Diagram of an object in orbit, with velocity and force arrows" width="300">
   </p>
-  <p class="caption">Figure 2: An object in orbit.</p>
+  <p>Figure 2: An object in orbit.</p>
 
   <div id="Maths_InText">
     <p>
       To achieve orbit, you need to gain 8 km/s of speed. This allows your horizontal speed to keep you from
       falling towards the Earth, as pictured in Figure 2. You also need to gain enough speed to account for
-      gravity and drag losses, so the true value is roughly 9.4 km/s (<a href="#ref-Salvi2022">Salvi, Paravan and Galfetti, 2022</a>). The
+      gravity and drag losses, so the true value is roughly 9.4 km/s (<a href="#Salvi2022">Salvi, Paravan and Galfetti, 2022</a>). The
       ideal rocket equation shows how the engine efficiency and the wet to dry mass ratio link to the delta V of
       a rocket. Dry mass is the mass of a rocket with no fuel, wet mass is the mass of a rocket with fuel, and
       delta V is the change in velocity a rocket can achieve. The rocket equation is as follows:
     </p>
 
-    <!-- Rocket equation written in MathML (worksheet H2) -->
-    <p class="equation">
+    <p>
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mi>&Delta;</mi><mi>v</mi>
@@ -354,7 +105,7 @@
       </math>
     </p>
 
-    <p class="caption">
+    <p>
       Figure 3: <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/">NASA's ideal rocket equation page</a>
     </p>
 
@@ -378,29 +129,14 @@
     </p>
   </div>
 
-  <!-- ============================================================ -->
-  <!-- INTERACTIVE CHART: rocket equation (Google Charts, H3)       -->
-  <!-- Kept OUTSIDE the "_InText" divs so it is not word counted    -->
-  <!-- ============================================================ -->
-  <div class="chart-box">
-    <div id="rocket_chart"></div>
-    <p>
-      <label for="ispSlider">Isp: <b><span id="ispValue">350</span> s</b></label><br>
-      <input type="range" id="ispSlider" min="250" max="600" step="10" value="350">
-    </p>
-  </div>
-
   <hr>
 
-  <!-- ============================================================ -->
-  <!-- SECTION 3: PROPULSION                                        -->
-  <!-- ============================================================ -->
   <h2 id="Propulsion">3. SSTO Propulsion, Engineering and Challenges</h2>
 
   <div id="Propulsion_InText">
     <p>
       For combustion to take place in a vacuum, you must carry your own oxidiser. This massively increases the
-      wet mass of a rocket, hurting its Isp. <a href="#ref-Salvi2022">Salvi, Paravan and Galfetti (2022)</a> show that air
+      wet mass of a rocket, hurting its Isp. <a href="#Salvi2022">Salvi, Paravan and Galfetti (2022)</a> show that air
       breathing engines can massively increase their Isp by utilising the air present in the
       atmosphere. By their calculations, a conventionally propelled SSTO needs a 9:10 MR, whereas a type of air
       breathing rocket engine called an RBCC engine can achieve an MR of just 76 percent whilst still achieving
@@ -410,7 +146,7 @@
       This engine mixes onboard oxygen and atmospheric air during take-off, before transitioning to a ramjet
       design as the rocket gains velocity. Unlike the traditional ramjet, this design can provide substantial
       thrust during take-off using its air-augmented mode. One example of this engine that was tested
-      successfully is the Rocketdyne A5 (<a href="#ref-NASA-TR">NASA technical report 19990008510</a>). This engine was tested in GASL's
+      successfully is the Rocketdyne A5 (<a href="#NASA_TR">NASA technical report 19990008510</a>). This engine was tested in GASL's
       Flight Acceleration Simulation Test, where 82 tests and 1600 seconds of engine run time were achieved,
       with successful transitions between the air-augmented rocket, ramjet and rocket modes. However, because of
       the complexity of the systems needed to integrate all the different modes, it could potentially hurt
@@ -421,7 +157,7 @@
       different to a traditional bell-shaped nozzle. A conventional rocket uses a bell-shaped nozzle to shape
       the exhaust plume, but one bell shape can only be optimised for a specific atmospheric pressure. With an
       aerospike rocket engine, the plume is external, so the surrounding atmospheric air moulds the exhaust
-      plume (<a href="#ref-NASA-TR">NASA technical report 19990004339</a>). This means that the engine is optimal for all atmospheric
+      plume (<a href="#NASA_TR">NASA technical report 19990004339</a>). This means that the engine is optimal for all atmospheric
       pressures.
     </p>
     <p>
@@ -438,9 +174,6 @@
 
   <hr>
 
-  <!-- ============================================================ -->
-  <!-- SECTION 4: ALTERNATIVES                                      -->
-  <!-- ============================================================ -->
   <h2 id="Alternatives">4. Alternatives</h2>
 
   <div id="Alternatives_InText">
@@ -448,7 +181,7 @@
       SSTOs promise aircraft-like reusability, and in theory can transform the economy of space flight by
       spreading the heavy fixed cost of building a plane across many payload deployments. However, the strict
       weight requirements of SSTOs reduce maximum payload, whilst creating a list of engineering struggles.
-      Wilken and Stappert (<a href="#ref-Wilken2024">2024</a>)
+      Wilken and Stappert (<a href="#Wilken2024">2024</a>)
       argue that if reliability is low and refurbishment cost is too high, reusability is a useless endeavour.
     </p>
     <p>
@@ -456,193 +189,75 @@
       spaceflight. By staging the rocket, mass that becomes unnecessary during spaceflight is discarded from the
       rocket, keeping the MR optimal. This gets rid of the painful engineering challenges spawned by an extreme
       MR and simplifies rocket development. In November of 2026, SpaceX caught an orbital Starship upper stage.
-      The <a href="#ref-Wilken2024">Wilken and Stappert</a> paper compares the viability of SSTOs with TSTO launchers.
+      The <a href="#Wilken2024">Wilken and Stappert</a> paper compares the viability of SSTOs with TSTO launchers.
     </p>
   </div>
 
-  <!-- Figure 4 (click to enlarge) -->
-  <p class="picture">
+  <p>
     <img src="F9_10_mobile.jpg" alt="A SpaceX Falcon 9 rocket" width="300">
   </p>
-  <p class="caption">Figure 4: A Falcon 9, a partly reusable two-stage rocket.</p>
+  <p>Figure 4: A Falcon 9, a partly reusable two-stage rocket.</p>
 
   <hr>
 
-  <!-- ============================================================ -->
-  <!-- SECTION 5: CONCLUSION                                        -->
-  <!-- ============================================================ -->
   <h2 id="Conclusion">5. Conclusion</h2>
 
   <div id="Conclusion_InText">
     <p>
       An SSTO is ultimately grounded by the rocket equation: it needs very high Isp engines and very
-      light materials. <a href="#ref-Salvi2022">Salvi, Paravan and Galfetti (2022)</a> argue that using an air breathing engine is the only
+      light materials. <a href="#Salvi2022">Salvi, Paravan and Galfetti (2022)</a> argue that using an air breathing engine is the only
       way a reusable SSTO could cut launch costs. Getting a fully reusable rocket is economically attractive,
       however the high development cost and small payload fraction make it a turn-off for investors. Partly
-      reusable two-stage vehicles currently look like the more practical route (<a href="#ref-Wilken2024">Wilken and Stappert, 2024</a>).
+      reusable two-stage vehicles currently look like the more practical route (<a href="#Wilken2024">Wilken and Stappert, 2024</a>).
     </p>
   </div>
 
   <hr>
 
-  <!-- ============================================================ -->
-  <!-- PRESENTATION VIDEO (worksheet H4)                            -->
-  <!-- When your .mp4 is uploaded to GitHub, delete the two lines   -->
-  <!-- marked DELETE THIS LINE and check the file name matches.     -->
-  <!-- ============================================================ -->
-  <!-- DELETE THIS LINE
-  <p class="picture">
-    <video src="ENG0018%20Presentation.mp4" width="800" height="450" controls></video>
-  </p>
-  DELETE THIS LINE -->
-
-  <!-- ============================================================ -->
-  <!-- REFERENCES: each id is the target of an in-text citation     -->
-  <!-- ============================================================ -->
   <h2 id="References">References</h2>
 
-  <p class="reference" id="ref-Salvi2022">
+  <p id="Salvi2022">
     Salvi, Paravan and Galfetti (2022). <a href="https://www.eucass.eu/doi/EUCASS2022-4914.pdf">https://www.eucass.eu/doi/EUCASS2022-4914.pdf</a>
   </p>
-  <p class="reference" id="ref-Wilken2024">
+  <p id="Wilken2024">
     Wilken and Stappert (2024). <a href="https://link.springer.com/article/10.1007/s12567-024-00549-9">https://link.springer.com/article/10.1007/s12567-024-00549-9</a>
   </p>
-  <p class="reference" id="ref-NASA-RocketEq">
+  <p id="NASA_RocketEq">
     NASA Glenn Research Center, Ideal Rocket Equation. <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/">https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/</a>
   </p>
-  <p class="reference" id="ref-NASA-TR">
+  <p id="NASA_TR">
     NASA technical reports <a href="https://ntrs.nasa.gov/citations/19990008510">19990008510</a> (Rocketdyne A5) and <a href="https://ntrs.nasa.gov/citations/19990004339">19990004339</a> (aerospike), from the NASA Technical Reports Server
   </p>
 
   <hr>
 
-  <!-- ============================================================ -->
-  <!-- WORD COUNT (worksheet H3, LO 3.4)                            -->
-  <!-- ============================================================ -->
-
-  <!-- Placeholder for total word count -->
   <p id="totalWordCount"></p>
 
   <script>
-    // Function to calculate the word count for a specified section
     function displayWordCount(sectionId, outputId) {
-      // Get the text content from the specified section
       const text = document.getElementById(sectionId).textContent;
 
-      // Split text into words based on spaces and filter out any empty strings
       const wordArray = text.trim().split(/\s+/);
 
-      // Count the words
       const wordCount = wordArray.length;
 
-      // Return the word count for summing purposes
       return wordCount;
     }
 
-    // Function to calculate and display the total word count from the article sections
     function displayTotalWordCount() {
-      // Calculate word count for each section
       const IntroductionCount = displayWordCount("Introduction_InText");
       const MathsCount = displayWordCount("Maths_InText");
       const PropulsionCount = displayWordCount("Propulsion_InText");
       const AlternativesCount = displayWordCount("Alternatives_InText");
       const ConclusionCount = displayWordCount("Conclusion_InText");
 
-      // Add the sections together
       const totalWordCount = IntroductionCount + MathsCount + PropulsionCount + AlternativesCount + ConclusionCount;
 
-      // Display the total word count
       document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
     }
+
+    window.onload = displayTotalWordCount;
   </script>
 
-  <!-- ============================================================ -->
-  <!-- EXTRA INTERACTIVE FEATURES                                   -->
-  <!-- ============================================================ -->
-
-  <!-- Back to top arrow -->
-  <button id="toTop" title="Back to top" aria-label="Back to top">&#8679;</button>
-
-  <!-- Pop-up used to show an enlarged picture -->
-  <div id="lightbox"><img src="" alt=""></div>
-
-  <script>
-    // ---------- Run the word count when the page loads ----------
-    // This goes first so it still works even if the chart library fails to load.
-    window.addEventListener('load', displayTotalWordCount);
-
-    // ---------- Interactive rocket equation chart (Google Charts) ----------
-    if (typeof google !== 'undefined') {
-      google.charts.load('current', { 'packages': ['corechart'] });
-      google.charts.setOnLoadCallback(drawRocketChart);
-    }
-
-    function drawRocketChart() {
-      // Do nothing if the Google Charts library has not loaded
-      if (typeof google === 'undefined' || !google.visualization) { return; }
-
-      const isp = Number(document.getElementById('ispSlider').value); // engine Isp in seconds
-      const g0 = 9.81;                                                  // gravity at sea level, m/s^2
-
-      // Build a table of delta V (km/s) for mass ratios from 1 to 15
-      const data = new google.visualization.DataTable();
-      data.addColumn('number', 'Mass ratio (MR)');
-      data.addColumn('number', 'Delta V (km/s)');
-      data.addColumn('number', 'Orbit (about 9.4 km/s)');
-      for (let mr = 1; mr <= 15; mr += 0.25) {
-        const deltaV = isp * g0 * Math.log(mr) / 1000;  // the rocket equation, converted to km/s
-        data.addRow([mr, Number(deltaV.toFixed(2)), 9.4]);
-      }
-
-      const options = {
-        title: 'Rocket equation: delta V against mass ratio (Isp = ' + isp + ' s)',
-        hAxis: { title: 'Mass ratio (MR)' },
-        vAxis: { title: 'Delta V (km/s)', viewWindow: { min: 0, max: 16 } },
-        colors: ['#1a5f7a', '#d9534f'],
-        series: { 1: { lineDashStyle: [6, 4] } },
-        backgroundColor: 'transparent',
-        legend: { position: 'bottom' }
-      };
-
-      const chart = new google.visualization.LineChart(document.getElementById('rocket_chart'));
-      chart.draw(data, options);
-    }
-
-    // Redraw the chart whenever the slider is moved
-    document.getElementById('ispSlider').addEventListener('input', function () {
-      document.getElementById('ispValue').innerText = this.value;
-      drawRocketChart();
-    });
-
-    // Redraw the chart if the window is resized so it always fits
-    window.addEventListener('resize', drawRocketChart);
-
-    // ---------- Back to top arrow ----------
-    const toTop = document.getElementById('toTop');
-    window.addEventListener('scroll', function () {
-      // Only show the arrow once the reader has scrolled down a bit
-      toTop.style.display = window.scrollY > 400 ? 'block' : 'none';
-    });
-    toTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // ---------- Click a figure to enlarge it ----------
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = lightbox.querySelector('img');
-    document.querySelectorAll('p.picture img').forEach(function (img) {
-      img.addEventListener('click', function () {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.style.display = 'flex';
-      });
-    });
-    // Click anywhere on the pop-up to close it
-    lightbox.addEventListener('click', function () {
-      lightbox.style.display = 'none';
-    });
-  </script>
-
-</div>
 </body>
 </html>
