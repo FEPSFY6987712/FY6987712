@@ -103,7 +103,7 @@
 
   <div id="Introduction_InText">
     <p>
-      An SSTO (pictured in Figure 1) is a rocket that can reach orbit without discarding any hardware, so in
+      An SSTO, or Single Stage to Orbit rocket (pictured in Figure 1) is a rocket that can reach orbit without discarding any hardware, so in
       principle the whole craft can be flown repeatedly, achieving aircraft-like reusability. Conventional rockets
       dispose of unused dry mass, like empty fuel tanks and spent solid rocket motors. Salvi, Paravan and Galfetti
       (<a href="#Salvi2022">2022</a>) discuss how expendable launchers are
@@ -156,16 +156,16 @@
     <p>
       Isp, in seconds, measures how much thrust an engine can produce per unit mass of propellant. It
       can be thought of as how long an engine can convert 1 kg of fuel into 1 kg of thrust. MR is the ratio of
-      wet mass to dry mass. Because of the logarithmic nature of the equation, as we increase propellant
-      linearly, we see diminishing returns in delta V. The worked example presented by NASA in the link above
+      wet mass to dry mass. Because of the logarithmic nature of the equation (ln is the natural log), as we increase propellant
+      linearly, we see diminishing returns in delta V. g0 is the acceleration due to gravity on earth. The worked example presented by NASA (<a href="#Hall2023">Hall, 2023</a>)
       shows how an engine with an Isp of 350 seconds needs a mass ratio of 10 (so 90 percent of its
       total launch mass is made up of propellant). The remaining 10 percent dry mass gives no breathing room for
       heat shields, life support systems and crew capsules.
     </p>
     <p>
       Engineers have previously got around this problem by shedding depleted dry mass, ensuring that the MR
-      doesn't creep too high. An SSTO is not granted this luxury, so the focus of SSTO design falls on increasing
-      the Isp of the engine. If we want to achieve 7.9 km/s of delta
+      doesn't get too high. An SSTO is not granted this luxury, so the focus of SSTO design falls on increasing
+      the Isp of the engine. If we want to achieve 7.9 km/s (ignoring gravity and drag losses) of delta
       V, and want to retain a more reasonable MR of around 6, we will need an engine Isp of about
       450 seconds.
     </p>
@@ -174,7 +174,7 @@
   <div id="Calculator_InText">
   <h3>Fuel your SSTO</h3>
   <p>
-    Your SSTO weighs 20 tonnes without fuel. The engine Isp is 350 s. How much fuel do you want to add?
+    Your SSTO weighs 20 tonnes without fuel. The engine Isp is 350 s. How much fuel do you want to add? (<a href="#Wikipedia2026">Wikipedia, 2026</a>)
   </p>
   <p>
     Fuel (tonnes): <input type="text" id="fuelInput">
@@ -216,17 +216,17 @@
 
   <div id="Propulsion_InText">
     <p>
-      For combustion to take place in a vacuum, you must carry your own oxidiser. This massively increases the
-      wet mass of a rocket, hurting its Isp. <a href="#Salvi2022">Salvi, Paravan and Galfetti (2022)</a> show that air
-      breathing engines can massively increase their Isp by using air from the atmosphere. By their calculations, a conventionally propelled SSTO needs a 9:10 MR, whereas a type of air
-      breathing rocket engine called an RBCC engine can achieve an MR of just 76 percent whilst still achieving
+      For combustion to take place in a vacuum, you must carry your own oxidiser (e.g. liquid oxygen). This greatly increases the
+      wet mass of a rocket, hurting its MR. <a href="#Salvi2022">Salvi, Paravan and Galfetti (2022)</a> show that air
+      breathing engines can greatly increase their Isp by using air from the atmosphere. By their calculations, a conventionally propelled SSTO needs 90 percent propellant, whereas a type of air
+      breathing rocket engine called an RBCC (rocket-based combined cycle) engine can achieve just 76 percent propellant whilst still achieving
       orbit.
     </p>
     <p>
-      This engine mixes onboard oxygen and atmospheric air during take-off, before transitioning to a ramjet
+      This engine mixes onboard oxygen and atmospheric air during take-off, before transitioning to a ramjet (an air-breathing jet engine)
       design as the rocket gains velocity. Unlike the traditional ramjet, this design can provide substantial
       thrust during take-off using its air-augmented mode. One example of this engine that was tested
-      successfully is the Rocketdyne A5 (<a href="#Ketchum1998">Ketchum, Emanuel and Cramer, 1998</a>). This engine was tested in GASL's
+      successfully is the Rocketdyne A5 (<a href="#Ketchum1998">Ketchum, Emanuel and Cramer, 1998</a>). This engine was tested in the
       Flight Acceleration Simulation Test, where 82 tests and 1600 seconds of engine run time were achieved,
       with successful transitions between the air-augmented rocket, ramjet and rocket modes. However, the systems needed to transition between modes are heavy, hurting payload capacity.
     </p>
@@ -243,7 +243,7 @@
       temperatures, whilst also needing incredibly complex and heavy systems to cool them, reducing payload
       capacity. The X-33 never made it into flight due to a fuel tank failure. To meet the strict
       weight requirements of SSTO space flight, a carbon fibre fuel tank was used, however this cracked under
-      cryogenic temperatures. The weight requirements of SSTOs are often too hard to meet, so investors look at other options.
+      cryogenic (extremely cold) temperatures. The weight requirements of SSTOs are often too hard to meet, so investors look at other options.
     </p>
   </div>
 
@@ -254,16 +254,15 @@
   <div id="Alternatives_InText">
     <p>
       SSTOs promise aircraft-like reusability, and in theory can transform the economy of space flight by
-      spreading the heavy fixed cost of building a plane across many payload deployments. However, the strict
+      spreading the heavy fixed cost of building a vehicle across many payload deployments. However, the strict
       weight requirements of SSTOs reduce maximum payload and create many engineering struggles.
       Wilken and Stappert (<a href="#Wilken2024">2024</a>)
       argue that if reliability is low and refurbishment cost is too high, reusability is a useless endeavour.
     </p>
     <p>
       Partly reusable two-stage launchers are the most promising and proven way to improve the economy behind
-      spaceflight. Staging ejects mass that becomes unnecessary during spaceflight, keeping the MR optimal. This gets rid of the painful engineering challenges spawned by an extreme
-      MR and simplifies rocket development. In November of 2026, SpaceX caught an orbital Starship upper stage.
-      The <a href="#Wilken2024">Wilken and Stappert</a> paper compares the viability of SSTOs with TSTO launchers.
+      spaceflight. Staging ejects mass that becomes unnecessary during spaceflight, keeping the MR optimal. This gets rid of the engineering challenges caused by an extreme
+      MR and simplifies rocket development.
     </p>
   </div>
 
