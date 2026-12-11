@@ -73,7 +73,7 @@
   <hr>
 
   <h2 id="Abstract">Abstract</h2>
-  <p>
+  <p id="Abstract_InText">
     In this conference project, I will talk about whether single stage to orbit rockets, or SSTOs, have viable performance and economics. I will also discuss how the rocket equation requires SSTOs
     to have very efficient engines and low dry mass, and how new technologies like air breathing engines can
     raise specific impulse. I will discuss the hurdles in the development of SSTOs, how reuse can transform the
@@ -323,7 +323,7 @@
     }
 
    function displayTotalWordCount() {
-      const totalWordCount = displayWordCount("Article_InText");
+      const totalWordCount = displayWordCount("Abstract_InText") + displayWordCount("Article_InText");
 
       document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
     }
