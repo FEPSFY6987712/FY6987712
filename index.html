@@ -204,58 +204,30 @@
   </p>
   <p id="deltaVResult"></p>
 
-  <table>
-    <tr>
-      <th>Destination</th>
-      <th>Delta V needed (km/s)</th>
-    </tr>
-    <tr>
-      <td>Space (then falls back down)</td>
-      <td>1.4</td>
-    </tr>
-    <tr>
-      <td>Low Earth orbit</td>
-      <td>9.4</td>
-    </tr>
-    <tr>
-      <td>Escape Earth</td>
-      <td>12.6</td>
-    </tr>
-    <tr>
-      <td>Mars</td>
-      <td>13.7</td>
-    </tr>
-    <tr>
-      <td>Land on the Moon</td>
-      <td>15.3</td>
-    </tr>
-  </table>
-  <p class="caption">Table 1: Delta V needed from Earth's surface (<a href="#Wikipedia2026">Wikipedia, 2026</a>).</p>
-
   <script>
     function calculateDeltaV() {
       var fuel = Number(document.getElementById("fuelInput").value);
 
       var deltaV = 350 * 9.81 * Math.log((20 + fuel) / 20) / 1000;
 
-      var place = "nowhere, it can't reach space";
+      var place = "You dont leave the atmosphere.";
       if (deltaV >= 1.4) {
-        place = "space, but it falls back down";
+        place = "You pass the Karman lin, then fall back down.";
       }
       if (deltaV >= 9.4) {
-        place = "low Earth orbit";
+        place = "You reach low earth orbit.";
       }
       if (deltaV >= 12.6) {
-        place = "escape Earth";
+        place = "You have escaped earths gravity.";
       }
       if (deltaV >= 13.7) {
-        place = "Mars";
+        place = "You can see mars.";
       }
       if (deltaV >= 15.3) {
-        place = "land on the Moon";
+        place = "You can land on the moon.";
       }
 
-      document.getElementById("deltaVResult").innerText = "Delta V: " + deltaV.toFixed(1) + " km/s. Your rocket can reach: " + place;
+      document.getElementById("deltaVResult").innerText = "Delta V: " + deltaV.toFixed(1) + " km/s. " + place;
     }
   </script>
 
