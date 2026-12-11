@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
- <!--This is the title -->
   <title>Economic and Performance Viability of Single Stage to Orbit Spacecraft</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<!--Font set ups-->
   <style>
     body {
       font-family: Verdana, sans-serif;
@@ -41,7 +39,6 @@
 </head>
 
 <body>
-<!--The university logo-->
   <img src="Surrey logo.png" alt="University of Surrey logo" width="200">
 
   <h2>Student URN: To00658</h2>
@@ -55,7 +52,6 @@
       <th><h3>Contents</h3></th>
       </tr>
       <tr>
-       <!--Thingy that takes to to the places -->
         <td><a href="#Abstract">Abstract</a></td>
       </tr>
       <tr>
@@ -93,7 +89,9 @@
 
   <hr>
 
-  <h2 id="Introduction">1. Introduction</h2>
+  <div id="Article_InText">
+
+<h2 id="Introduction">1. Introduction</h2>
 
   <div id="Introduction_InText">
     <p>
@@ -106,7 +104,6 @@
   </div>
 
   <p>
-   <!-- this is the cone shaped rocket guy-->
     <img src="dc-xa-delta-clipper.jpg" alt="The McDonnell Douglas DC-X, a cone-shaped single stage to orbit test vehicle, lifting off" width="300">
   </p>
   <p class="caption">Figure 1: DC-X (<a href="#Butrica2001">Butrica, 2001</a>).</p>
@@ -130,7 +127,6 @@
       delta V is the change in velocity a rocket can achieve. The rocket equation is as follows:
     </p>
 
-   <!--This is the rocket equation -->
     <p class="equation">
   <math xmlns="http://www.w3.org/1998/Math/MathML">
    <mrow>
@@ -179,37 +175,9 @@
   <p id="deltaVResult"></p>
   </div>
 
- <!--This is the interactive delta V calcualtor-->
-  <script>
-    function calculateDeltaV() {
-      var fuel = Number(document.getElementById("fuelInput").value);
-
-      var deltaV = 350 * 9.81 * Math.log((20 + fuel) / 20) / 1000;
-
-      var place = "You don't leave the atmosphere.";
-      if (deltaV >= 1.4) {
-        place = "You pass the Karman line, then fall back down.";
-      }
-      if (deltaV >= 9.4) {
-        place = "You reach low Earth orbit.";
-      }
-      if (deltaV >= 12.6) {
-        place = "You have escaped Earth's gravity.";
-      }
-      if (deltaV >= 13.7) {
-        place = "You can see Mars.";
-      }
-      if (deltaV >= 15.3) {
-        place = "You can land on the Moon.";
-      }
-
-      document.getElementById("deltaVResult").innerText = "Delta V: " + deltaV.toFixed(1) + " km/s. " + place;
-    }
-  </script>
 
   <hr>
 
- <!-- This is when i start getting into how we can increase ISP-->
   <h2 id="Propulsion">3. Propulsion</h2>
 
   <div id="Propulsion_InText">
@@ -246,7 +214,6 @@
   </div>
 
   <hr>
-<!--ALTERNSTIVES-->
   <h2 id="Alternatives">4. Alternatives</h2>
 
   <div id="Alternatives_InText">
@@ -285,7 +252,9 @@
 
   <hr>
 
-  <h2 id="References">References</h2>
+  </div>
+
+ <h2 id="References">References</h2>
 
   <p id="AIS2013">
     Advanced Instructional Systems and Texas A&amp;M University (2013) Force and acceleration in circular motion. Available at: <a href="https://www.webassign.net/question_assets/tamucolphysmechl1/lab_3/manual.html">https://www.webassign.net/question_assets/tamucolphysmechl1/lab_3/manual.html</a> (Accessed: 9 December 2026).
@@ -335,29 +304,8 @@
       return wordCount;
     }
 
-    // Adds up the words in every element with the given class name
-   function countClassWords(className) {
-     const elements = document.getElementsByClassName(className);
-     let count = 0;
-     for (let i = 0; i < elements.length; i++) {
-       count = count + elements[i].textContent.trim().split(/\s+/).length;
-     }
-     return count;
-   }
- 
    function displayTotalWordCount() {
-      const IntroductionCount = displayWordCount("Introduction_InText");
-      const MathsCount = displayWordCount("Maths_InText");
-      const PropulsionCount = displayWordCount("Propulsion_InText");
-      const AlternativesCount = displayWordCount("Alternatives_InText");
-      const ConclusionCount = displayWordCount("Conclusion_InText");
-      const CalculatorCount = displayWordCount("Calculator_InText");
-
-     // Counts the words in the figure captions and the rocket equation
-     const CaptionCount = countClassWords("caption");
-     const EquationCount = countClassWords("equation");
-
-      const totalWordCount = IntroductionCount + MathsCount + PropulsionCount + AlternativesCount + ConclusionCount + CalculatorCount + CaptionCount + EquationCount;
+      const totalWordCount = displayWordCount("Article_InText");
 
       document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
     }
@@ -412,6 +360,33 @@
 
     window.onload = getLastUpdatedTime;
 </script>
+
+ <script>
+   function calculateDeltaV() {
+     var fuel = Number(document.getElementById("fuelInput").value);
+
+     var deltaV = 350 * 9.81 * Math.log((20 + fuel) / 20) / 1000;
+
+     var place = "You don't leave the atmosphere.";
+     if (deltaV >= 1.4) {
+       place = "You pass the Karman line, then fall back down.";
+     }
+     if (deltaV >= 9.4) {
+       place = "You reach low Earth orbit.";
+     }
+     if (deltaV >= 12.6) {
+       place = "You have escaped Earth's gravity.";
+     }
+     if (deltaV >= 13.7) {
+       place = "You can see Mars.";
+     }
+     if (deltaV >= 15.3) {
+       place = "You can land on the Moon.";
+     }
+
+     document.getElementById("deltaVResult").innerText = "Delta V: " + deltaV.toFixed(1) + " km/s. " + place;
+   }
+ </script>
 
 </body>
 </html>
