@@ -3,6 +3,70 @@
 <head>
   <title>Economic and Performance Viability of Single Stage to Orbit Spacecraft</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #222222;
+      margin-left: 10%;
+      margin-right: 10%;
+    }
+
+    h1, h2, h3 {
+      color: #1a5f7a;
+    }
+
+    p {
+      font-size: 17px;
+    }
+
+    hr {
+      border: 1px solid #1a5f7a;
+    }
+
+    table {
+      font-family: Arial, sans-serif;
+      border-collapse: collapse;
+      width: 50%;
+      background-color: #ffffff;
+    }
+
+    td, th {
+      border: 1px solid #dddddd;
+      text-align: left;
+      padding: 8px;
+    }
+
+    th {
+      background-color: #1a5f7a;
+      color: #ffffff;
+    }
+
+    th h3 {
+      color: #ffffff;
+      margin: 0;
+    }
+
+    tr:nth-child(even) {
+      background-color: #e8f1f5;
+    }
+
+    p.figure {
+      text-align: center;
+    }
+
+    p.caption {
+      text-align: center;
+      font-size: 14px;
+      color: #555555;
+    }
+
+    p.equation {
+      text-align: center;
+      font-size: 24px;
+    }
+  </style>
 </head>
 
 <body>
@@ -69,19 +133,19 @@
     </p>
   </div>
 
-  <p>
+  <p class="figure">
     <img src="dc-xa-delta-clipper.jpg" alt="The McDonnell Douglas DC-X, a cone-shaped single stage to orbit test vehicle, lifting off" width="300">
   </p>
-  <p>Figure 1: The McDonnell Douglas DC-X, a cone-shaped SSTO test vehicle (<a href="#Butrica2001">Butrica, 2001</a>).</p>
+  <p class="caption">Figure 1: The McDonnell Douglas DC-X, a cone-shaped SSTO test vehicle (<a href="#Butrica2001">Butrica, 2001</a>).</p>
 
   <hr>
 
   <h2 id="Maths">2. The Maths: Why is orbit so hard?</h2>
 
-  <p>
+  <p class="figure">
     <img src="figure3-1.png" alt="Diagram of an object moving in a circle, with velocity and centripetal acceleration arrows" width="300">
   </p>
-  <p>Figure 2: An object in orbit (<a href="#AIS2013">Advanced Instructional Systems and Texas A&amp;M University, 2013</a>).</p>
+  <p class="caption">Figure 2: An object in orbit (<a href="#AIS2013">Advanced Instructional Systems and Texas A&amp;M University, 2013</a>).</p>
 
   <div id="Maths_InText">
     <p>
@@ -93,7 +157,7 @@
       delta V is the change in velocity a rocket can achieve. The rocket equation is as follows:
     </p>
 
-    <p>
+    <p class="equation">
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mi>&Delta;</mi><mi>v</mi>
@@ -107,7 +171,7 @@
       </math>
     </p>
 
-    <p>
+    <p class="caption">
       Figure 3: <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/">NASA's ideal rocket equation page</a> (<a href="#Hall2023">Hall, 2023</a>)
     </p>
 
@@ -128,6 +192,74 @@
       450 seconds.
     </p>
   </div>
+
+  <h3>Try it: where could your rocket go?</h3>
+  <p>
+    Our rocket weighs 20 tonnes without fuel and has an engine Isp of 350 s. Type in how many tonnes of fuel
+    to add, then click the button.
+  </p>
+  <p>
+    Fuel (tonnes): <input type="text" id="fuelInput" value="300">
+    <button onclick="calculateDeltaV()">Calculate</button>
+  </p>
+  <p id="deltaVResult"></p>
+
+  <table>
+    <tr>
+      <th>Destination</th>
+      <th>Delta V needed (km/s)</th>
+    </tr>
+    <tr>
+      <td>Space (then falls back down)</td>
+      <td>1.4</td>
+    </tr>
+    <tr>
+      <td>Low Earth orbit</td>
+      <td>9.4</td>
+    </tr>
+    <tr>
+      <td>Escape Earth</td>
+      <td>12.6</td>
+    </tr>
+    <tr>
+      <td>Mars</td>
+      <td>13.7</td>
+    </tr>
+    <tr>
+      <td>Land on the Moon</td>
+      <td>15.3</td>
+    </tr>
+  </table>
+  <p class="caption">Table 1: Delta V needed from Earth's surface (<a href="#Wikipedia2026">Wikipedia, 2026</a>).</p>
+
+  <script>
+    function calculateDeltaV() {
+      var fuel = Number(document.getElementById("fuelInput").value);
+
+      // The rocket equation: delta V = Isp x g0 x ln(wet mass / dry mass), divided by 1000 for km/s
+      var deltaV = 350 * 9.81 * Math.log((20 + fuel) / 20) / 1000;
+
+      var place = "nowhere, it can't reach space";
+      if (deltaV >= 1.4) {
+        place = "space, but it falls back down";
+      }
+      if (deltaV >= 9.4) {
+        place = "low Earth orbit";
+      }
+      if (deltaV >= 12.6) {
+        place = "escape Earth";
+      }
+      if (deltaV >= 13.7) {
+        place = "Mars";
+      }
+      if (deltaV >= 15.3) {
+        place = "land on the Moon";
+      }
+
+      document.getElementById("deltaVResult").innerText = "Delta V: " + deltaV.toFixed(1) + " km/s. Your rocket can reach: " + place;
+    }
+  </script>
+
 
   <hr>
 
@@ -186,10 +318,10 @@
     </p>
   </div>
 
-  <p>
+  <p class="figure">
     <img src="1796956421200_image.png" alt="A SpaceX Falcon 9 rocket" width="200">
   </p>
-  <p>Figure 4: A Falcon 9, a partly reusable two-stage rocket (<a href="#SpaceX">SpaceX, no date</a>).</p>
+  <p class="caption">Figure 4: A Falcon 9, a partly reusable two-stage rocket (<a href="#SpaceX">SpaceX, no date</a>).</p>
 
   <hr>
 
@@ -229,6 +361,9 @@
   </p>
   <p id="Vinson1998">
     Vinson, J. (1998) 'X-33 linear aerospike engine', Aerospace America. Available at: <a href="https://ntrs.nasa.gov/citations/19990004339">https://ntrs.nasa.gov/citations/19990004339</a> (Accessed: 9 December 2026).
+  </p>
+  <p id="Wikipedia2026">
+    Wikipedia (2026) Delta-v budget. Available at: <a href="https://en.wikipedia.org/wiki/Delta-v_budget">https://en.wikipedia.org/wiki/Delta-v_budget</a> (Accessed: 11 December 2026).
   </p>
   <p id="Wilken2024">
     Wilken, J. and Stappert, S. (2024) 'Comparative analysis of European vertical landing reusable first stage concepts', CEAS Space Journal. Available at: <a href="https://doi.org/10.1007/s12567-024-00549-9">https://doi.org/10.1007/s12567-024-00549-9</a> (Accessed: 9 December 2026).
