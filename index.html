@@ -7,29 +7,18 @@
   <style>
     body {
       font-family: Arial, sans-serif;
-      background-color: #f4f6f8;
-      color: #222222;
-      margin-left: 10%;
-      margin-right: 10%;
+      margin-left: 50px;
+      margin-right: 50px;
     }
 
     h1, h2, h3 {
       color: #1a5f7a;
     }
 
-    p {
-      font-size: 17px;
-    }
-
-    hr {
-      border: 1px solid #1a5f7a;
-    }
-
     table {
-      font-family: Arial, sans-serif;
+      font-family: arial, sans-serif;
       border-collapse: collapse;
       width: 50%;
-      background-color: #ffffff;
     }
 
     td, th {
@@ -38,18 +27,8 @@
       padding: 8px;
     }
 
-    th {
-      background-color: #1a5f7a;
-      color: #ffffff;
-    }
-
-    th h3 {
-      color: #ffffff;
-      margin: 0;
-    }
-
     tr:nth-child(even) {
-      background-color: #e8f1f5;
+      background-color: #dddddd;
     }
 
     p.figure {
@@ -59,7 +38,6 @@
     p.caption {
       text-align: center;
       font-size: 14px;
-      color: #555555;
     }
 
     p.equation {
@@ -193,15 +171,17 @@
     </p>
   </div>
 
+  <div id="Calculator_InText">
   <h3>Fuel your SSTO</h3>
   <p>
-    Your SSTO weighs 20 tonnes without fuel. The engine ISP is 350s. How much fuel do you want to add?
+    Your SSTO weighs 20 tonnes without fuel. The engine Isp is 350 s. How much fuel do you want to add?
   </p>
   <p>
-    Fuel (tonnes): <input type="text" id="fuelInput" value="300">
+    Fuel (tonnes): <input type="text" id="fuelInput">
     <button onclick="calculateDeltaV()">Calculate</button>
   </p>
   <p id="deltaVResult"></p>
+  </div>
 
   <script>
     function calculateDeltaV() {
@@ -209,21 +189,21 @@
 
       var deltaV = 350 * 9.81 * Math.log((20 + fuel) / 20) / 1000;
 
-      var place = "You dont leave the atmosphere.";
+      var place = "You don't leave the atmosphere.";
       if (deltaV >= 1.4) {
-        place = "You pass the Karman lin, then fall back down.";
+        place = "You pass the Karman line, then fall back down.";
       }
       if (deltaV >= 9.4) {
-        place = "You reach low earth orbit.";
+        place = "You reach low Earth orbit.";
       }
       if (deltaV >= 12.6) {
-        place = "You have escaped earths gravity.";
+        place = "You have escaped Earth's gravity.";
       }
       if (deltaV >= 13.7) {
-        place = "You can see mars.";
+        place = "You can see Mars.";
       }
       if (deltaV >= 15.3) {
-        place = "You can land on the moon.";
+        place = "You can land on the Moon.";
       }
 
       document.getElementById("deltaVResult").innerText = "Delta V: " + deltaV.toFixed(1) + " km/s. " + place;
@@ -361,8 +341,9 @@
       const PropulsionCount = displayWordCount("Propulsion_InText");
       const AlternativesCount = displayWordCount("Alternatives_InText");
       const ConclusionCount = displayWordCount("Conclusion_InText");
+      const CalculatorCount = displayWordCount("Calculator_InText");
 
-      const totalWordCount = IntroductionCount + MathsCount + PropulsionCount + AlternativesCount + ConclusionCount;
+      const totalWordCount = IntroductionCount + MathsCount + PropulsionCount + AlternativesCount + ConclusionCount + CalculatorCount;
 
       document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
     }
