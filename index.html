@@ -1,32 +1,91 @@
 <!DOCTYPE html>
 <html>
-<!DOCTYPE html>
-<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Economic and Performance Viability of Single Stage to Orbit Spacecraft</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <style>
     body {
       font-family: Arial, sans-serif;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 20px;
-      line-height: 1.6;
-      color: #222;
+      color: #222222;
+      background-color: #FFFFFF;
+      margin-left: 50px;
+      margin-right: 50px;
     }
-    h1, h2 { color: #1a5f7a; }
-    img { max-width: 100%; height: auto; }
-    figure { margin: 20px 0; text-align: center; }
-    figcaption { font-size: 0.9em; color: #555; }
-    .equation { font-size: 1.3em; margin: 20px 0; }
+
+    h1, h2 {
+      color: #1a5f7a;
+    }
+
+    p.picture {
+      text-align: center;
+    }
+
+    p.caption {
+      text-align: center;
+      font-size: 14px;
+      color: #555555;
+    }
+
+    p.equation {
+      text-align: center;
+      font-size: 24px;
+    }
+
+    table {
+      font-family: arial, sans-serif;
+      border-collapse: collapse;
+      width: 50%;
+    }
+
+    td, th {
+      border: 1px solid #dddddd;
+      text-align: left;
+      padding: 8px;
+    }
+
+    tr:nth-child(even) {
+      background-color: #dddddd;
+    }
   </style>
 </head>
+
 <body>
 
   <h1>Economic and Performance Viability of Single Stage to Orbit Spacecraft</h1>
 
-  <h2>Abstract</h2>
+  <hr>
+
+  <table>
+    <tr>
+      <th><h3>Table of contents</h3></th>
+    </tr>
+    <tr>
+      <td><a href="#Abstract">Abstract</a></td>
+    </tr>
+    <tr>
+      <td><a href="#Introduction">1. Introduction: What is an SSTO?</a></td>
+    </tr>
+    <tr>
+      <td><a href="#Maths">2. The Maths: Why is orbit so hard?</a></td>
+    </tr>
+    <tr>
+      <td><a href="#Propulsion">3. SSTO Propulsion, Engineering and Challenges</a></td>
+    </tr>
+    <tr>
+      <td><a href="#Alternatives">4. Alternatives</a></td>
+    </tr>
+    <tr>
+      <td><a href="#Conclusion">5. Conclusion</a></td>
+    </tr>
+    <tr>
+      <td><a href="#References">References</a></td>
+    </tr>
+  </table>
+
+  <hr>
+
+  <h2 id="Abstract">Abstract</h2>
   <p>
     In this conference project, I will talk about whether single stage to orbit rockets, or SSTOs, are viable
     as it pertains to performance and economics. I will also talk about how the rocket equation requires SSTOs
@@ -37,191 +96,211 @@
     laws of physics and overtaken by partly reusable two-stage vehicles.
   </p>
 
-  <h2>Contents</h2>
-  <ol>
-    <li><a href="#intro">Introduction: What is an SSTO?</a></li>
-    <li><a href="#maths">The Maths: Why is orbit so hard?</a></li>
-    <li><a href="#propulsion">SSTO Propulsion, Engineering and Challenges</a></li>
-    <li><a href="#alternatives">Alternatives</a></li>
-    <li><a href="#conclusion">Conclusion</a></li>
-  </ol>
+  <hr>
 
-  
-  
-  <h2 id="intro">1. Introduction: What is an SSTO?</h2>
+  <h2 id="Introduction">1. Introduction: What is an SSTO?</h2>
+
+  <div id="Introduction_InText">
+    <p>
+      An SSTO (pictured in Figure 1) is a rocket that can reach orbit without discarding any hardware, so in
+      principle the whole craft can be flown repeatedly, achieving aircraft-like reusability. Conventional rockets
+      dispose of unused dry mass, like empty fuel tanks and spent solid rocket motors. Salvi, Paravan and Galfetti
+      (<a href="https://www.eucass.eu/doi/EUCASS2022-4914.pdf">2022</a>) discuss how expendable launchers are
+      costly and damaging for the environment, making SSTOs a good alternative.
+    </p>
+  </div>
+
+  <p class="picture">
+    <img src="images.jpeg" alt="Concept image of a cone-shaped single stage to orbit spacecraft proposed by NASA" width="300">
+  </p>
+  <p class="caption">Figure 1: A cone-shaped SSTO concept proposed by NASA.</p>
+
+  <hr>
+
+  <h2 id="Maths">2. The Maths: Why is orbit so hard?</h2>
+
+  <p class="picture">
+    <img src="Circular%20motion.png" alt="Diagram of an object in orbit, with velocity and force arrows" width="300">
+  </p>
+  <p class="caption">Figure 2: An object in orbit.</p>
+
+  <div id="Maths_InText">
+    <p>
+      To achieve orbit, you need to gain 8 km/s of speed. This allows your horizontal speed to keep you from
+      falling towards the Earth, as pictured in Figure 2. You also need to gain enough speed to account for
+      gravity and drag losses, so the true value is roughly 9.4 km/s (Salvi, Paravan and Galfetti, 2022). The
+      ideal rocket equation shows how the engine efficiency and the wet to dry mass ratio link to the delta V of
+      a rocket. Dry mass is the mass of a rocket with no fuel, wet mass is the mass of a rocket with fuel, and
+      delta V is the change in velocity a rocket can achieve. The rocket equation is as follows:
+    </p>
+
+    <p class="equation">
+      <math xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+          <mi>&Delta;</mi><mi>v</mi>
+          <mo>=</mo>
+          <mi>Isp</mi>
+          <mo>&times;</mo>
+          <mi>g0</mi>
+          <mo>&times;</mo>
+          <mi>ln</mi><mo>(</mo><mi>MR</mi><mo>)</mo>
+        </mrow>
+      </math>
+    </p>
+
+    <p class="caption">
+      Figure 3: <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/">NASA's ideal rocket equation page</a>
+    </p>
+
+    <p>
+      Isp, in seconds, measures how much thrust an engine can produce per unit mass of propellant. It
+      can be thought of as how long an engine can convert 1 kg of fuel into 1 kg of thrust. MR is the ratio of
+      wet mass to dry mass. Because of the logarithmic nature of the equation, as we increase propellant
+      linearly, we see diminishing returns in delta V. The worked example presented by NASA in the link above
+      shows how an engine with an Isp of 350 seconds needs a mass ratio of 10 (so 90 percent of its
+      total launch mass is made up of propellant). The remaining 10 percent dry mass gives no breathing room for
+      heat shields, life support systems and crew capsules. Using a conventional single stage rocket creates a
+      nigh impossible challenge to condense all those systems into such tiny mass requirements.
+    </p>
+    <p>
+      Engineers have previously got around this problem by shedding depleted dry mass, ensuring that the MR
+      doesn't creep too high. An SSTO is not granted this luxury, so assuming we cannot cram flight crew and
+      their living spaces into a conventional single stage rocket, the focus of SSTO design falls on increasing
+      the Isp of the engine. If we, like NASA in the above example, want to achieve 7.9 km/s of delta
+      V, and want to retain a more reasonable MR of around 1/6, we will need an engine Isp of about
+      450 seconds. This is much easier said than done.
+    </p>
+  </div>
+
+  <hr>
+
+  <h2 id="Propulsion">3. SSTO Propulsion, Engineering and Challenges</h2>
+
+  <div id="Propulsion_InText">
+    <p>
+      For combustion to take place in a vacuum, you must carry your own oxidiser. This massively increases the
+      wet mass of a rocket, hurting its Isp. Salvi, Paravan and Galfetti (2022) show that air
+      breathing engines can massively increase their Isp by utilising the air present in the
+      atmosphere. By their calculations, a conventionally propelled SSTO needs a 9:10 MR, whereas a type of air
+      breathing rocket engine called an RBCC engine can achieve an MR of just 76 percent whilst still achieving
+      orbit.
+    </p>
+    <p>
+      This engine mixes onboard oxygen and atmospheric air during take-off, before transitioning to a ramjet
+      design as the rocket gains velocity. Unlike the traditional ramjet, this design can provide substantial
+      thrust during take-off using its air-augmented mode. One example of this engine that was tested
+      successfully is the Rocketdyne A5 (NASA technical report 19990008510). This engine was tested in GASL's
+      Flight Acceleration Simulation Test, where 82 tests and 1600 seconds of engine run time were achieved,
+      with successful transitions between the air-augmented rocket, ramjet and rocket modes. However, because of
+      the complexity of the systems needed to integrate all the different modes, it could potentially hurt
+      payload capacity, so it has never been used in a real rocket.
+    </p>
+    <p>
+      Another endeavour into Isp increasing technology is the aerospike. This type of engine is
+      different to a traditional bell-shaped nozzle. A conventional rocket uses a bell-shaped nozzle to shape
+      the exhaust plume, but one bell shape can only be optimised for a specific atmospheric pressure. With an
+      aerospike rocket engine, the plume is external, so the surrounding atmospheric air moulds the exhaust
+      plume (NASA technical report 19990004339). This means that the engine is optimal for all atmospheric
+      pressures.
+    </p>
+    <p>
+      This type of engine was attempted with the Lockheed Martin prototype SSTO, the X-33. However, aerospikes
+      are flawed by thermodynamic heating and require heavy tungsten parts to maintain form under such high
+      temperatures, whilst also needing incredibly complex and heavy systems to cool them, reducing payload
+      capacity. The X-33 never made it into flight. This was due to a fuel tank failure. To meet the strict
+      weight requirements of SSTO space flight, a carbon fibre fuel tank was used, however this cracked under
+      cryogenic temperatures. SSTOs pose strict Isp and weight requirements that are often too
+      difficult to attain, and investors are unwilling to invest in SSTOs, mostly because reusability and
+      economy can be transformed through other means.
+    </p>
+  </div>
+
+  <hr>
+
+  <h2 id="Alternatives">4. Alternatives</h2>
+
+  <div id="Alternatives_InText">
+    <p>
+      SSTOs promise aircraft-like reusability, and in theory can transform the economy of space flight by
+      spreading the heavy fixed cost of building a plane across many payload deployments. However, the strict
+      weight requirements of SSTOs reduce maximum payload, whilst creating a list of engineering struggles.
+      Wilken and Stappert (<a href="https://link.springer.com/article/10.1007/s12567-024-00549-9">2024</a>)
+      argue that if reliability is low and refurbishment cost is too high, reusability is a useless endeavour.
+    </p>
+    <p>
+      Partly reusable two-stage launchers are the most promising and proven way to improve the economy behind
+      spaceflight. By staging the rocket, mass that becomes unnecessary during spaceflight is discarded from the
+      rocket, keeping the MR optimal. This gets rid of the painful engineering challenges spawned by an extreme
+      MR and simplifies rocket development. In November of 2026, SpaceX caught an orbital Starship upper stage.
+      The Wilken and Stappert paper compares the viability of SSTOs with TSTO launchers.
+    </p>
+  </div>
+
+  <p class="picture">
+    <img src="F9_10_mobile.jpg" alt="A SpaceX Falcon 9 rocket" width="300">
+  </p>
+  <p class="caption">Figure 4: A Falcon 9, a partly reusable two-stage rocket.</p>
+
+  <hr>
+
+  <h2 id="Conclusion">5. Conclusion</h2>
+
+  <div id="Conclusion_InText">
+    <p>
+      An SSTO is ultimately grounded by the rocket equation: it needs very high Isp engines and very
+      light materials. Salvi, Paravan and Galfetti (2022) argue that using an air breathing engine is the only
+      way a reusable SSTO could cut launch costs. Getting a fully reusable rocket is economically attractive,
+      however the high development cost and small payload fraction make it a turn-off for investors. Partly
+      reusable two-stage vehicles currently look like the more practical route (Wilken and Stappert, 2024).
+    </p>
+  </div>
+
+  <hr>
+
+  <h2 id="References">References</h2>
+
   <p>
-    An SSTO (pictured in Figure 1) is a rocket that can reach orbit without discarding any hardware, so in
-    principle the whole craft can be flown repeatedly, achieving aircraft-like reusability. Conventional rockets
-    dispose of unused dry mass, like empty fuel tanks and spent solid rocket motors. Salvi, Paravan and Galfetti
-    (<a href="https://www.eucass.eu/doi/EUCASS2022-4914.pdf">2022</a>) discuss how expendable launchers are
-    costly and damaging for the environment, making SSTOs a good alternative.
+    Salvi, Paravan and Galfetti (2022). <a href="https://www.eucass.eu/doi/EUCASS2022-4914.pdf">https://www.eucass.eu/doi/EUCASS2022-4914.pdf</a>
+  </p>
+  <p>
+    Wilken and Stappert (2024). <a href="https://link.springer.com/article/10.1007/s12567-024-00549-9">https://link.springer.com/article/10.1007/s12567-024-00549-9</a>
+  </p>
+  <p>
+    NASA Glenn Research Center, Ideal Rocket Equation. <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/">https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/</a>
+  </p>
+  <p>
+    NASA technical reports 19990008510 (Rocketdyne A5) and 19990004339 (aerospike), from the NASA Technical Reports Server
   </p>
 
-  <h2 id="maths">2. The Maths: Why is orbit so hard?</h2>
+  <hr>
 
-  <!-- Save the orbit diagram next to this file as orbit.png -->
-  <figure>
-    <img src="orbit.png" alt="Diagram of an object in orbit, with velocity and force arrows" width="300">
-    <figcaption>Figure 2: An object in orbit.</figcaption>
-  </figure>
+  <p id="totalWordCount"></p>
 
-  <p>
-    To achieve orbit, you need to gain 8 km/s of speed. This allows your horizontal speed to keep you from
-    falling towards the Earth, as pictured in Figure 2. You also need to gain enough speed to account for
-    gravity and drag losses, so the true value is roughly 9.4 km/s (Salvi, Paravan and Galfetti, 2022). The
-    ideal rocket equation shows how the engine efficiency and the wet to dry mass ratio link to the delta V of
-    a rocket. Dry mass is the mass of a rocket with no fuel, wet mass is the mass of a rocket with fuel, and
-    delta V is the change in velocity a rocket can achieve. The rocket equation is as follows:
-  </p>
+  <script>
+    function displayWordCount(sectionId, outputId) {
+      const text = document.getElementById(sectionId).textContent;
 
-  <p class="equation">Δv = I<sub>sp</sub> × g<sub>0</sub> × ln(MR)</p>
+      const wordArray = text.trim().split(/\s+/);
 
-  <p>
-    <small>Figure 3: <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/">NASA's ideal rocket equation page</a></small>
-  </p>
+      const wordCount = wordArray.length;
 
-  <p>
-    I<sub>sp</sub>, in seconds, measures how much thrust an engine can produce per unit mass of propellant. It
-    can be thought of as how long an engine can convert 1 kg of fuel into 1 kg of thrust. MR is the ratio of
-    wet mass to dry mass. Because of the logarithmic nature of the equation, as we increase propellant
-    linearly, we see diminishing returns in delta V. The worked example presented by NASA in the link above
-    shows how an engine with an I<sub>sp</sub> of 350 seconds needs a mass ratio of 10 (so 90 percent of its
-    total launch mass is made up of propellant). The remaining 10 percent dry mass gives no breathing room for
-    heat shields, life support systems and crew capsules. Using a conventional single stage rocket creates a
-    nigh impossible challenge to condense all those systems into such tiny mass requirements.
-  </p>
-  <p>
-    Engineers have previously got around this problem by shedding depleted dry mass, ensuring that the MR
-    doesn't creep too high. An SSTO is not granted this luxury, so assuming we cannot cram flight crew and
-    their living spaces into a conventional single stage rocket, the focus of SSTO design falls on increasing
-    the I<sub>sp</sub> of the engine. If we, like NASA in the above example, want to achieve 7.9 km/s of delta
-    V, and want to retain a more reasonable MR of around 1/6, we will need an engine I<sub>sp</sub> of about
-    450 seconds. This is much easier said than done.
-  </p>
-
-  <h2 id="propulsion">3. SSTO Propulsion, Engineering and Challenges</h2>
-  <p>
-    For combustion to take place in a vacuum, you must carry your own oxidiser. This massively increases the
-    wet mass of a rocket, hurting its I<sub>sp</sub>. Salvi, Paravan and Galfetti (2022) show that air
-    breathing engines can massively increase their I<sub>sp</sub> by utilising the air present in the
-    atmosphere. By their calculations, a conventionally propelled SSTO needs a 9:10 MR, whereas a type of air
-    breathing rocket engine called an RBCC engine can achieve an MR of just 76 percent whilst still achieving
-    orbit.
-  </p>
-  <p>
-    This engine mixes onboard oxygen and atmospheric air during take-off, before transitioning to a ramjet
-    design as the rocket gains velocity. Unlike the traditional ramjet, this design can provide substantial
-    thrust during take-off using its air-augmented mode. One example of this engine that was tested
-    successfully is the Rocketdyne A5 (NASA technical report 19990008510). This engine was tested in GASL's
-    Flight Acceleration Simulation Test, where 82 tests and 1600 seconds of engine run time were achieved,
-    with successful transitions between the air-augmented rocket, ramjet and rocket modes. However, because of
-    the complexity of the systems needed to integrate all the different modes, it could potentially hurt
-    payload capacity, so it has never been used in a real rocket.
-  </p>
-  <p>
-    Another endeavour into I<sub>sp</sub> increasing technology is the aerospike. This type of engine is
-    different to a traditional bell-shaped nozzle. A conventional rocket uses a bell-shaped nozzle to shape
-    the exhaust plume, but one bell shape can only be optimised for a specific atmospheric pressure. With an
-    aerospike rocket engine, the plume is external, so the surrounding atmospheric air moulds the exhaust
-    plume (NASA technical report 19990004339). This means that the engine is optimal for all atmospheric
-    pressures.
-  </p>
-  <p>
-    This type of engine was attempted with the Lockheed Martin prototype SSTO, the X-33. However, aerospikes
-    are flawed by thermodynamic heating and require heavy tungsten parts to maintain form under such high
-    temperatures, whilst also needing incredibly complex and heavy systems to cool them, reducing payload
-    capacity. The X-33 never made it into flight. This was due to a fuel tank failure. To meet the strict
-    weight requirements of SSTO space flight, a carbon fibre fuel tank was used, however this cracked under
-    cryogenic temperatures. SSTOs pose strict I<sub>sp</sub> and weight requirements that are often too
-    difficult to attain, and investors are unwilling to invest in SSTOs, mostly because reusability and
-    economy can be transformed through other means.
-  </p>
-
-  <h2 id="alternatives">4. Alternatives</h2>
-  <p>
-    SSTOs promise aircraft-like reusability, and in theory can transform the economy of space flight by
-    spreading the heavy fixed cost of building a plane across many payload deployments. However, the strict
-    weight requirements of SSTOs reduce maximum payload, whilst creating a list of engineering struggles.
-    Wilken and Stappert (<a href="https://link.springer.com/article/10.1007/s12567-024-00549-9">2024</a>)
-    argue that if reliability is low and refurbishment cost is too high, reusability is a useless endeavour.
-  </p>
-  <p>
-    Partly reusable two-stage launchers are the most promising and proven way to improve the economy behind
-    spaceflight. By staging the rocket, mass that becomes unnecessary during spaceflight is discarded from the
-    rocket, keeping the MR optimal. This gets rid of the painful engineering challenges spawned by an extreme
-    MR and simplifies rocket development. In November of 2026, SpaceX caught an orbital Starship upper stage.
-    The Wilken and Stappert paper compares the viability of SSTOs with TSTO launchers.
-  </p>
-
-  <h2 id="conclusion">5. Conclusion</h2>
-  <p>
-    An SSTO is ultimately grounded by the rocket equation: it needs very high I<sub>sp</sub> engines and very
-    light materials. Salvi, Paravan and Galfetti (2022) argue that using an air breathing engine is the only
-    way a reusable SSTO could cut launch costs. Getting a fully reusable rocket is economically attractive,
-    however the high development cost and small payload fraction make it a turn-off for investors. Partly
-    reusable two-stage vehicles currently look like the more practical route (Wilken and Stappert, 2024).
-  </p>
-
-  <h2>References</h2>
-  <ul>
-    <li>Salvi, Paravan and Galfetti (2022). <a href="https://www.eucass.eu/doi/EUCASS2022-4914.pdf">https://www.eucass.eu/doi/EUCASS2022-4914.pdf</a></li>
-    <li>Wilken and Stappert (2024). <a href="https://link.springer.com/article/10.1007/s12567-024-00549-9">https://link.springer.com/article/10.1007/s12567-024-00549-9</a></li>
-    <li>NASA Glenn Research Center, Ideal Rocket Equation. <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/">https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/</a></li>
-    <li>NASA technical reports 19990008510 (Rocketdyne A5) and 19990004339 (aerospike), from the NASA Technical Reports Server</li>
-  </ul>
-
-</body>
-</html>
-
-<!-- //////////////////////////////////////////////////////////////////////////////// -->
-  <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
-  <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <!-- Last commit time display -->
-<div id="last-updated">Loading last update time...</div>
-<!-- Verify Button -->
-<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
-    Verify Last Modified Time
-</button>
-
-<script>
-    async function getLastUpdatedTime() {
-        const username = 'nr0025';
-        const repo = 'T';
-       
-        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
-        try {
-            const response = await fetch(url, {
-                method: 'GET',
-                headers: {
-                    'Accept': 'application/vnd.github.v3+json',
-                }
-            });
-            if (!response.ok) {
-                throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
-            }
-            const commits = await response.json();
-            if (commits && commits.length > 0) {
-                const lastCommitDate = new Date(commits[0].commit.committer.date);
-               
-                // Displaying the time on load
-                document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
-            } else {
-                document.getElementById('last-updated').innerText = 'No commits found in the repository.';
-            }
-        } catch (error) {
-            console.error('Error fetching the last updated time:', error);
-            document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
-        }
+      return wordCount;
     }
-    // Function to verify the last update time by re-fetching it from the API
-    async function verifyLastUpdatedTime() {
-        document.getElementById('last-updated').innerText = 'Verifying...';
-        await getLastUpdatedTime();
-        alert("Last modified time has been successfully verified from GitHub API.");
+
+    function displayTotalWordCount() {
+      const IntroductionCount = displayWordCount("Introduction_InText");
+      const MathsCount = displayWordCount("Maths_InText");
+      const PropulsionCount = displayWordCount("Propulsion_InText");
+      const AlternativesCount = displayWordCount("Alternatives_InText");
+      const ConclusionCount = displayWordCount("Conclusion_InText");
+
+      const totalWordCount = IntroductionCount + MathsCount + PropulsionCount + AlternativesCount + ConclusionCount;
+
+      document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
     }
-    // Initial load to display the time on page load
-    window.onload = getLastUpdatedTime;
-</script>
+
+    window.onload = displayTotalWordCount;
+  </script>
 
 </body>
 </html>
