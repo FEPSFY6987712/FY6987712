@@ -173,6 +173,33 @@
   <p id="deltaVResult"></p>
   </div>
 
+ <script>
+   function calculateDeltaV() {
+     var fuel = Number(document.getElementById("fuelInput").value);
+
+     var deltaV = 350 * 9.81 * Math.log((20 + fuel) / 20) / 1000;
+
+     var place = "You don't leave the atmosphere.";
+     if (deltaV >= 1.4) {
+       place = "You pass the Karman line, then fall back down.";
+     }
+     if (deltaV >= 9.4) {
+       place = "You reach low Earth orbit.";
+     }
+     if (deltaV >= 12.6) {
+       place = "You have escaped Earth's gravity.";
+     }
+     if (deltaV >= 13.7) {
+       place = "You can see Mars.";
+     }
+     if (deltaV >= 15.3) {
+       place = "You can land on the Moon.";
+     }
+
+     document.getElementById("deltaVResult").innerText = "Delta V: " + deltaV.toFixed(1) + " km/s. " + place;
+   }
+ </script>
+
 
   <hr>
 
@@ -293,7 +320,7 @@
 
   <script>
     function displayWordCount(sectionId, outputId) {
-      const text = document.getElementById(sectionId).textContent;
+      const text = document.getElementById(sectionId).innerText;
 
       const wordArray = text.trim().split(/\s+/);
 
@@ -358,33 +385,6 @@
 
     window.onload = getLastUpdatedTime;
 </script>
-
- <script>
-   function calculateDeltaV() {
-     var fuel = Number(document.getElementById("fuelInput").value);
-
-     var deltaV = 350 * 9.81 * Math.log((20 + fuel) / 20) / 1000;
-
-     var place = "You don't leave the atmosphere.";
-     if (deltaV >= 1.4) {
-       place = "You pass the Karman line, then fall back down.";
-     }
-     if (deltaV >= 9.4) {
-       place = "You reach low Earth orbit.";
-     }
-     if (deltaV >= 12.6) {
-       place = "You have escaped Earth's gravity.";
-     }
-     if (deltaV >= 13.7) {
-       place = "You can see Mars.";
-     }
-     if (deltaV >= 15.3) {
-       place = "You can land on the Moon.";
-     }
-
-     document.getElementById("deltaVResult").innerText = "Delta V: " + deltaV.toFixed(1) + " km/s. " + place;
-   }
- </script>
 
 </body>
 </html>
