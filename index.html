@@ -239,21 +239,19 @@
       // The rocket equation: delta V = Isp x g0 x ln(wet mass / dry mass), divided by 1000 for km/s
       var deltaV = 350 * 9.81 * Math.log((20 + fuel) / 20) / 1000;
 
-      var place = "nowhere, it can't reach space";
+      var place = "stays in the atmosphere";
       if (deltaV >= 1.4) {
-        place = "space, but it falls back down";
+        place = "Passes the Karman line, but does not reach orbit";
       }
       if (deltaV >= 9.4) {
-        place = "low Earth orbit";
+        place = "Reaches low earth orbit";
       }
       if (deltaV >= 12.6) {
-        place = "escape Earth";
-      }
-      if (deltaV >= 13.7) {
-        place = "Mars";
+        place = "Acheives earth excape velocity";
+     
       }
       if (deltaV >= 15.3) {
-        place = "land on the Moon";
+        place = "Can land on the moon";
       }
 
       document.getElementById("deltaVResult").innerText = "Delta V: " + deltaV.toFixed(1) + " km/s. Your rocket can reach: " + place;
