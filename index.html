@@ -335,7 +335,17 @@
       return wordCount;
     }
 
-    function displayTotalWordCount() {
+    // Adds up the words in every element with the given class name
+   function countClassWords(className) {
+     const elements = document.getElementsByClassName(className);
+     let count = 0;
+     for (let i = 0; i < elements.length; i++) {
+       count = count + elements[i].textContent.trim().split(/\s+/).length;
+     }
+     return count;
+   }
+ 
+   function displayTotalWordCount() {
       const IntroductionCount = displayWordCount("Introduction_InText");
       const MathsCount = displayWordCount("Maths_InText");
       const PropulsionCount = displayWordCount("Propulsion_InText");
@@ -343,7 +353,11 @@
       const ConclusionCount = displayWordCount("Conclusion_InText");
       const CalculatorCount = displayWordCount("Calculator_InText");
 
-      const totalWordCount = IntroductionCount + MathsCount + PropulsionCount + AlternativesCount + ConclusionCount + CalculatorCount;
+     // Counts the words in the figure captions and the rocket equation
+     const CaptionCount = countClassWords("caption");
+     const EquationCount = countClassWords("equation");
+
+      const totalWordCount = IntroductionCount + MathsCount + PropulsionCount + AlternativesCount + ConclusionCount + CalculatorCount + CaptionCount + EquationCount;
 
       document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
     }
