@@ -34,13 +34,11 @@
     p.equation {
       text-align: center;
       font-size: 24px;
-    }
-  </style>
-</head>
+  }
+</style>
+                </head>
 
-<body>
-  <img src="Surrey logo.png" alt="University of Surrey logo" width="200">
-
+                            <body>  <img src="Surrey logo.png" alt="University of Surrey logo" width="200">
   <h1>Economic and Performance Viability of Single Stage to Orbit Spacecraft</h1>
 
   <hr>
@@ -64,7 +62,7 @@
     <tr>
       <td> <a href="#Alternatives">4. Alternatives</a></td>
     </tr>  
-    <tr>  
+      <tr>  
       <td>  <a href="#Conclusion">5. Conclusion</a></td>
     </tr>  
     <tr>  
@@ -97,7 +95,7 @@
       dispose of unused mass, like empty fuel tanks and spent solid rocket motors. Salvi, Paravan and Galfetti
       (<a href="#Salvi2022">2022</a>) discuss how expendable launchers are
       costly and damaging for the environment, making SSTOs a good alternative.
-    </p>
+      </p>
   </div>
 
   <p>
@@ -136,7 +134,7 @@
    <mi>ln</mi><mo>(</mo><mi>MR</mi><mo>)</mo>
      </mrow>
    </math>
-    </p>
+          </p>
 
     <p class="caption">
       Figure 3: Rocket equation (<a href="#Hall2023">Hall, 2023</a>)
@@ -148,7 +146,7 @@
       wet mass to dry mass. Because of the logarithmic nature of the equation (ln is the natural log), as we increase propellant
       linearly, we see diminishing returns in delta V. g0 is the acceleration due to gravity on earth. The worked example presented by NASA (<a href="#Hall2023">Hall, 2023</a>)
       shows how an engine with an Isp of 350 seconds needs a mass ratio of 10 (so 90 percent of its
-      total launch mass is made up of propellant). The remaining 10 percent dry mass gives no breathing room the remaining mass.
+      total launch mass is made up of propellant). The 10 percent dry mass gives no breathing room the remaining mass.
     </p>
     <p>
       Engineers have previously got around this problem by shedding depleted dry mass, ensuring that the MR
@@ -170,9 +168,9 @@
   </p>
   <p id="deltaVResult"></p>
   </div>
-
- <script>
-   function calculateDeltaV() {
+      
+         <script>
+             function calculateDeltaV() {
      var fuel = Number(document.getElementById("fuelInput").value);
 
      var deltaV = 350 * 9.81 * Math.log((20 + fuel) / 20) / 1000;
@@ -184,14 +182,13 @@
      if (deltaV >= 9.4) {
        place = "You reach low Earth orbit.";
      }
-     if (deltaV >= 12.6) {
-       place = "You have escaped Earth's gravity.";
-     }
-     if (deltaV >= 13.7) {
+    if (deltaV >= 12.6) {
+       place = "You escape Earth's gravity.";
+     }   if (deltaV >= 13.7) {
        place = "You can see Mars.";
      }
-     if (deltaV >= 15.3) {
-       place = "You can land on the Moon.";
+    if (deltaV >= 15.3) {
+       place = "You land on the Moon.";
      }
 
      document.getElementById("deltaVResult").innerText = "Delta V: " + deltaV.toFixed(1) + " km/s. " + place;
@@ -240,8 +237,8 @@
 
   <div id="Alternatives_InText">
     <p>
-      SSTOs promise aircraft-like reusability, and in theory can transform the economy of space flight by
-      spreading the heavy fixed cost of building a vehicle across many payload deployments. However, the strict
+      SSTOs promise aircraft-like reusability, and can theoreticly transform the economy of space flight by
+      spreading the fixed cost of building a vehicle across many flights. However, the strict
       weight requirements of SSTOs reduce maximum payload and create many engineering struggles.
       Wilken and Stappert (<a href="#Wilken2024">2024</a>)
       argue that if reliability is low and refurbishment cost is too high, reusability is a useless endeavour.
