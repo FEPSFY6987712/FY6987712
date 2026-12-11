@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
+ <!--This is the title -->
   <title>Economic and Performance Viability of Single Stage to Orbit Spacecraft</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
+<!--Font set ups-->
   <style>
     body {
       font-family: Verdana, sans-serif;
@@ -40,7 +41,7 @@
 </head>
 
 <body>
-
+<!--The university logo-->
   <img src="Surrey logo.png" alt="University of Surrey logo" width="200">
 
   <h2>Student URN: To00658</h2>
@@ -54,6 +55,7 @@
       <th><h3>Contents</h3></th>
       </tr>
       <tr>
+       <!--Thingy that takes to to the places -->
         <td><a href="#Abstract">Abstract</a></td>
       </tr>
       <tr>
@@ -104,6 +106,7 @@
   </div>
 
   <p>
+   <!-- this is the cone shaped rocket guy-->
     <img src="dc-xa-delta-clipper.jpg" alt="The McDonnell Douglas DC-X, a cone-shaped single stage to orbit test vehicle, lifting off" width="300">
   </p>
   <p class="caption">Figure 1: DC-X (<a href="#Butrica2001">Butrica, 2001</a>).</p>
@@ -127,18 +130,19 @@
       delta V is the change in velocity a rocket can achieve. The rocket equation is as follows:
     </p>
 
+   <!--This is the rocket equation -->
     <p class="equation">
-      <math xmlns="http://www.w3.org/1998/Math/MathML">
-        <mrow>
-          <mi>&Delta;</mi><mi>v</mi>
-          <mo>=</mo>
-          <mi>Isp</mi>
-          <mo>&times;</mo>
-          <mi>g0</mi>
-          <mo>&times;</mo>
-          <mi>ln</mi><mo>(</mo><mi>MR</mi><mo>)</mo>
-        </mrow>
-      </math>
+  <math xmlns="http://www.w3.org/1998/Math/MathML">
+   <mrow>
+    <mi>&Delta;</mi><mi>v</mi>
+    <mo>=</mo>
+     <mi>Isp</mi>
+      <mo>&times;</mo>
+   <mi>g0</mi>
+    <mo>&times;</mo>
+   <mi>ln</mi><mo>(</mo><mi>MR</mi><mo>)</mo>
+     </mrow>
+   </math>
     </p>
 
     <p class="caption">
@@ -175,6 +179,7 @@
   <p id="deltaVResult"></p>
   </div>
 
+ <!--This is the interactive delta V calcualtor-->
   <script>
     function calculateDeltaV() {
       var fuel = Number(document.getElementById("fuelInput").value);
@@ -204,11 +209,12 @@
 
   <hr>
 
+ <!-- This is when i start getting into how we can increase ISP-->
   <h2 id="Propulsion">3. Propulsion</h2>
 
   <div id="Propulsion_InText">
     <p>
-      For combustion to take place in a vacuum, you must carry your own oxidiser (e.g. liquid oxygen). This greatly increases the
+      For combustion to take place in a vacuum, you must carry your own oxidiser (liquid oxygen). This greatly increases the
       wet mass of a rocket, hurting its MR. <a href="#Salvi2022">Salvi, Paravan and Galfetti (2022)</a> show that air
       breathing engines can greatly increase their Isp by using air from the atmosphere. By their calculations, a conventionally propelled SSTO needs 90 percent propellant, whereas a type of air
       breathing rocket engine called an RBCC (rocket-based combined cycle) engine can achieve just 76 percent propellant whilst still achieving
@@ -240,7 +246,7 @@
   </div>
 
   <hr>
-
+<!--ALTERNSTIVES-->
   <h2 id="Alternatives">4. Alternatives</h2>
 
   <div id="Alternatives_InText">
