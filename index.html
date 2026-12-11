@@ -167,32 +167,6 @@
   </p>
   <p id="deltaVResult"></p>
   </div>
-      
-         <script>
-             function calculateDeltaV() {
-     var fuel = Number(document.getElementById("fuelInput").value);
-
-     var deltaV = 350 * 9.81 * Math.log((20 + fuel) / 20) / 1000;
-
-     var place = "You don't leave the atmosphere.";
-     if (deltaV >= 1.4) {
-       place = "You pass the Karman line, then fall back down.";
-     }
-     if (deltaV >= 9.4) {
-       place = "You reach low Earth orbit.";
-     }
-    if (deltaV >= 12.6) {
-       place = "You escape Earth's gravity.";
-     }   if (deltaV >= 13.7) {
-       place = "You can see Mars.";
-     }
-    if (deltaV >= 15.3) {
-       place = "You land on the Moon.";
-     }
-
-     document.getElementById("deltaVResult").innerText = "Delta V: " + deltaV.toFixed(1) + " km/s. " + place;
-   }
- </script>
 
 
   <hr>
@@ -308,42 +282,49 @@
 
   <p id="totalWordCount"></p>
 
-  <hr>
+<hr>
 
-  <script>
-// Function to calculate and display word count for a specified section
+<script>
+function calculateDeltaV() {
+  var fuel = Number(document.getElementById("fuelInput").value);
+
+  var deltaV = 350 * 9.81 * Math.log((20 + fuel) / 20) / 1000;
+
+  var place = "You don't leave the atmosphere.";
+  if (deltaV >= 1.4) {
+    place = "You pass the Karman line, then fall back down.";
+  }
+  if (deltaV >= 9.4) {
+    place = "You reach low Earth orbit.";
+  }
+  if (deltaV >= 12.6) {
+    place = "You escape Earth's gravity.";
+  }
+  if (deltaV >= 13.7) {
+    place = "You can see Mars.";
+  }
+  if (deltaV >= 15.3) {
+    place = "You land on the Moon.";
+  }
+
+  document.getElementById("deltaVResult").innerText = "Delta V: " + deltaV.toFixed(1) + " km/s. " + place;
+}
+</script>
+
+<script>
 function displayWordCount(sectionId, outputId) {
-  // Get the text content from the specified section
   const text = document.getElementById(sectionId).textContent;
-
-  // Split text into words based on spaces and filter out any empty strings
   const wordArray = text.trim().split(/\s+/);
-
-  // Count the words
   const wordCount = wordArray.length;
-
-  // Return the word count for summing purposes
   return wordCount;
 }
 
-// Function to calculate and display total word count from selected sections
 function displayTotalWordCount() {
-  // Calculate word count for each section and accumulate the total
-  const IntroductionCount = displayWordCount("Introduction_InText");
-  const MathsCount = displayWordCount("Maths_InText");
-  const PropulsionCount = displayWordCount("Propulsion_InText");
-  const AlternativesCount = displayWordCount("Alternatives_InText");
-  const ConclusionCount = displayWordCount("Conclusion_InText");
-
-  // Calculate the sum of all selected sections
-  const totalWordCount = IntroductionCount + MathsCount + PropulsionCount + AlternativesCount + ConclusionCount;
-
-  // Display the total word count
+  const ArticleCount = displayWordCount("Article_InText");
+  const totalWordCount = ArticleCount;
   document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
 }
 
-// Run the function when the page loads
-// (window.onload is already used by the last-updated script below, so this is used instead)
 window.addEventListener("load", displayTotalWordCount);
 </script>
 
