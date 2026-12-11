@@ -90,9 +90,8 @@
 
   <div id="Introduction_InText">
     <p>
-      An SSTO, or Single Stage to Orbit rocket (pictured in Figure 1) is a rocket that can reach orbit without discarding hardware, so in
-      principle the whole craft can be flown repeatedly, achieving aircraft-like reusability. Conventional rockets
-      dispose of unused mass, like empty fuel tanks and spent solid rocket motors. Salvi, Paravan and Galfetti
+      An SSTO, or Single Stage to Orbit rocket (pictured in Figure 1) is a rocket that reaches orbit without discarding hardware, so the whole craft can be flown repeatedly, achieving aircraft-like reusability. Conventional rockets
+      dispose of unused mass. Salvi, Paravan and Galfetti
       (<a href="#Salvi2022">2022</a>) discuss how expendable launchers are
       costly and damaging for the environment, making SSTOs a good alternative.
       </p>
@@ -114,8 +113,8 @@
 
   <div id="Maths_InText">
     <p>
-      To achieve orbit, you need to gain 8 km/s of speed. This allows your horizontal speed to keep you from
-      falling towards Earth, as pictured in Figure 2. You also need to gain speed to account for
+      To achieve orbit, you need to gain 8 km/s of speed. This allows your horizontal velocity to keep you from
+      falling towards Earth, referenced in Figure 2. You also need to account for
       gravity and drag, so the true value is roughly 9.4 km/s (<a href="#Salvi2022">Salvi, Paravan and Galfetti, 2022</a>). The
       ideal rocket equation shows how the engine efficiency and the wet to dry mass ratio link to the delta V of
       a rocket. Dry mass is the mass of a rocket with no fuel, wet mass is the mass of a rocket with fuel, and
@@ -130,10 +129,10 @@
      <mi>Isp</mi>
       <mo>&times;</mo>
    <mi>g0</mi>
-    <mo>&times;</mo>
-   <mi>ln</mi><mo>(</mo><mi>MR</mi><mo>)</mo>
-     </mrow>
-   </math>
+                     <mo>&times;</mo>
+                               <mi>ln</mi><mo>(</mo><mi>MR</mi><mo>)</mo>
+                       </mrow>
+         </math>
           </p>
 
     <p class="caption">
@@ -142,14 +141,14 @@
 
     <p>
       Isp, in seconds, measures how much thrust an engine can produce per unit mass of propellant. It
-      can be thought of as how long an engine can convert 1 kg of fuel into 1 kg of thrust. MR is the ratio of
-      wet mass to dry mass. Because of the logarithmic nature of the equation (ln is the natural log), as we increase propellant
+      is thought of as how long an engine can convert 1 kg of fuel into 1 kg of thrust. MR is the ratio of
+      wet mass to dry mass. Because of the logarithmic nature of the equation, as we increase propellant
       linearly, we see diminishing returns in delta V. g0 is the acceleration due to gravity on earth. The worked example presented by NASA (<a href="#Hall2023">Hall, 2023</a>)
       shows how an engine with an Isp of 350 seconds needs a mass ratio of 10 (so 90 percent of its
-      total launch mass is made up of propellant). The 10 percent dry mass gives no breathing room the remaining mass.
+      total launch mass is made up of propellant). The 10 percent dry mass gives little room the remaining hardware.
     </p>
     <p>
-      Engineers have previously got around this problem by shedding depleted dry mass, ensuring that the MR
+      Engineers have get around this problem by shedding depleted dry mass so MR
       doesn't get too high. An SSTO can not, so the focus of SSTOs falls on increasing
       the Isp of the engine. If we want to achieve 7.9 km/s of delta
       V, and want to retain an MR of around 6, we need an Isp of about
