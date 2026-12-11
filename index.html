@@ -4,6 +4,7 @@
   <title>Economic and Performance Viability of Single Stage to Orbit Spacecraft</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
+   
     body {
       font-family: Verdana, sans-serif;
       margin-left: 50px;
@@ -37,10 +38,10 @@
   }
 </style>
                 </head>
-
+<!--ABOVE IS TGHE CSS STUFF-->
                             <body>  <img src="Surrey logo.png" alt="University of Surrey logo" width="200">
   <h1>Economic and Performance Viability of Single Stage to Orbit Spacecraft</h1>
-
+<!--CODE FOR MY TABLE OF CONTENTS =)-->
   <hr>
 
       <table>
@@ -74,7 +75,7 @@
   </table>  
 
   <hr>
-
+<!--REMEMBER THE ABSTRACT IS NOT ADDED TO UR TOTAL WORD COUNT-->
   <h2 id="Abstract">Abstract</h2>
   <p>
     In this conference project, I will talk about whether single stage to orbit rockets, or SSTOs, have viable performance and economics. I will also discuss how the rocket equation requires SSTOs
@@ -121,7 +122,7 @@
       gravity and drag, so the true value is roughly 9.4 km/s (<a href="#Salvi2022">Salvi, Paravan and Galfetti, 2022</a>). The
       ideal rocket equation shows how the engine efficiency and the wet to dry mass ratio link to the delta V of
       a rocket. Dry mass is the mass of a rocket with no fuel, wet mass is the mass of a rocket with fuel, and
-      delta V is the change in velocity a rocket can achieve. The rocket equation is here:
+      delta V is the change in velocity a rocket can achieve. The rocket equation is here:<!--SHORTEN THIS GUY TO MEET WORD COUNT-->
     </p>
 
     <p class="equation">
@@ -137,7 +138,7 @@
                        </mrow>
          </math>
           </p>
-
+<!--THIS IS THE GARBAGE PERTATINFG TO THE DELTA V EQUATION -->
     <p class="caption">
       Figure 3: Rocket equation (<a href="#Hall2023">Hall, 2023</a>)
     </p>
@@ -158,7 +159,7 @@
       450 seconds.
     </p>
   </div>
-
+<!--MATHS STUFF FOR THE INTERACTIVE SO I GET MARKS-->
   <div id="Calculator_InText">
   <h3>Fuel</h3>
   <p>
@@ -254,7 +255,7 @@
   </video>
 
   <hr>
-
+<!--Harvard style references, took me forever-->
  <h2 id="References">References</h2>
 
   <p id="AIS2013">
@@ -318,24 +319,34 @@ function calculateDeltaV() {
   }
 
   document.getElementById("deltaVResult").innerText = "Delta V: " + deltaV.toFixed(1) + " km/s. " + place;
-}
+}// Everything below DO NOT TOUCH IT IS NOT MY CODE THANK YOU VERY MUCH
 </script>
 
 <script>
-function displayWordCount(sectionId, outputId) {
-  const text = document.getElementById(sectionId).textContent;
-  const wordArray = text.trim().split(/\s+/);
-  const wordCount = wordArray.length;
-  return wordCount;
-}
+  function displayWordCount(sectionId, outputId) {
+    const text = document.getElementById(sectionId).textContent;
 
-function displayTotalWordCount() {
-  const ArticleCount = displayWordCount("Article_InText");
-  const totalWordCount = ArticleCount;
-  document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
-}
+    const wordArray = text.trim().split(/\s+/);
 
-window.addEventListener("load", displayTotalWordCount);
+    const wordCount = wordArray.length;
+
+    return wordCount;
+  }
+
+  function displayTotalWordCount() {
+    const IntroductionCount = displayWordCount("Introduction_InText");
+    const MathsCount = displayWordCount("Maths_InText");
+    const CalculatorCount = displayWordCount("Calculator_InText");
+    const PropulsionCount = displayWordCount("Propulsion_InText");
+    const AlternativesCount = displayWordCount("Alternatives_InText");
+    const ConclusionCount = displayWordCount("Conclusion_InText");
+
+    const totalWordCount = IntroductionCount + MathsCount + CalculatorCount + PropulsionCount + AlternativesCount + ConclusionCount;
+
+    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+  }
+
+  window.addEventListener("load", displayTotalWordCount);
 </script>
 
 <div id="last-updated">Loading last update time...</div>
